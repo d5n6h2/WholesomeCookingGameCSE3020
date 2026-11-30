@@ -33,6 +33,7 @@ func receive_order(item: FoodItem) -> void:
 	var tween = create_tween()
 	tween.tween_property(item, "global_position", global_position, receive_order_time)
 	await tween.finished
+	item.hide()
 	payment = item.get_value()
 	%DamageNumberSpawner.spawn_label(item.get_base_value())
 	item.consume(self)
@@ -44,6 +45,7 @@ func complete_order() -> void:
 
 
 func laxative_explode(amount: int, value: int, wait_time: float) -> void:
+	$Sprite2D.texture = load("uid://bluk34xep5vcx")
 	for i in amount:
 		%FartSprite.show()
 		%DamageNumberSpawner.spawn_label(value)
@@ -53,6 +55,7 @@ func laxative_explode(amount: int, value: int, wait_time: float) -> void:
 
 
 func spicy_explode(amount: int, value: int, wait_time: float) -> void:
+	$Sprite2D.texture = load("uid://bluk34xep5vcx")
 	for i in amount:
 		%FireSprite.show()
 		%DamageNumberSpawner.spawn_label(value)
