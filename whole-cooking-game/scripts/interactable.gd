@@ -7,5 +7,5 @@ extends Area2D
 @export var interaction_priority: int = 0
 
 
-var interact: Callable = func():
+var interact: Callable = func(actor):
 	pass

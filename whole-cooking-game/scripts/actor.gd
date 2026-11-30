@@ -14,10 +14,13 @@ var move_speed : float = 400.0
 var move_accel : float = 20.0
 var move_decel : float = 40.0
 
+var held_item: FoodItem
+
 
 func _ready() -> void:
 	add_to_group("actor")
 	EventBus.actor_added.emit(self)
+
 
 
 
@@ -31,5 +34,35 @@ func set_movement_input(input: Vector2) -> void:
 func set_interact_input(input: bool) -> void:
 	interaction_component.set_interact_input(input)
 
+
+func set_held_item(food_item: FoodItem = null) -> void:
+	if not food_item:
+		held_item = null
+		return
+	held_item = food_item
+
+
+func get_held_item() -> FoodItem:
+	return held_item
+
+
+func receive_food_item(food_item: FoodItem) -> void:
+	if held_item:
+		return
+	character_body.add_child(food_item)
+	held_item = food_item
+	held_item.global_position = character_body.global_position
+
+
+func give_order(receiver: Customer) -> void:
+	receiver.receive_order(held_item)
+	held_item = null
+
+
+
+func add_topping(topping: Topping) -> void:
+	if not held_item:
+		return
+	held_item.add_topping(topping)
 
 #endregion

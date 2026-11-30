@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bqd8rqa0lbmlo" path="res://scripts/input_controller.gd" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://dxu0vsx5dl41q" path="res://scripts/game_controller.gd" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://cwlo6cwn0ssfm" path="res://scripts/sound_controller.gd" id="3_lbhrr"]
+[ext_resource type="AudioStream" uid="uid://crct6pjlbkdph" path="res://assets/sounds/bithuh-vine-boom-392646.mp3" id="4_lbhrr"]
+[ext_resource type="AudioStream" uid="uid://da232k2s42ar8" path="res://assets/sounds/dragon-studio-pop-402324.mp3" id="5_iywne"]
+[ext_resource type="Script" uid="uid://msb3dy1rt582" path="res://scripts/timer.gd" id="6_p57ef"]
 
 [node name="GameController" type="Node" unique_id=1289521244 node_paths=PackedStringArray("world_2d", "gui")]
 script = ExtResource("1_yqjtg")
@@ -16,9 +20,31 @@ gui = NodePath("CanvasLayer/GUI")
 
 [node name="GUI" type="Control" parent="CanvasLayer" unique_id=616707214]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="InputController" type="Node" parent="." unique_id=1093097966]
+unique_name_in_owner = true
 script = ExtResource("1_uwrxv")
+
+[node name="SoundController" type="Node" parent="." unique_id=157483460]
+script = ExtResource("3_lbhrr")
+
+[node name="ExplosionSound" type="AudioStreamPlayer" parent="SoundController" unique_id=36998877]
+stream = ExtResource("4_lbhrr")
+max_polyphony = 5
+
+[node name="PopSound" type="AudioStreamPlayer" parent="SoundController" unique_id=375629966]
+stream = ExtResource("5_iywne")
+max_polyphony = 10
+
+[node name="Timer" type="Timer" parent="." unique_id=99947203]
+process_callback = 0
+wait_time = 30.0
+one_shot = true
+script = ExtResource("6_p57ef")

@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://ihxhwux6mqd6" path="res://scripts/actor.gd" id="1_w0ew2"]
 [ext_resource type="Script" uid="uid://c87r5bubkdt3c" path="res://scripts/actor_movement.gd" id="2_bleyb"]
 [ext_resource type="PackedScene" uid="uid://bgtmmv8eby8n4" path="res://scenes/interaction_component.tscn" id="2_v4q6e"]
-[ext_resource type="Script" uid="uid://cgn3g51dmg3ap" path="res://scripts/test_interaction_object.gd" id="4_8shxo"]
+[ext_resource type="Script" uid="uid://cgn3g51dmg3ap" path="res://scripts/item_box.gd" id="4_8shxo"]
+[ext_resource type="Resource" uid="uid://djyxp58wruqpp" path="res://scripts/resources/items/hotdog.tres" id="5_73iyf"]
 [ext_resource type="PackedScene" uid="uid://b2sovplcg6xa4" path="res://scenes/interactable.tscn" id="5_s3vqv"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_bleyb"]
@@ -69,6 +70,7 @@ position = Vector2(114, -181.99998)
 scale = Vector2(42.5, 43.5)
 mesh = SubResource("QuadMesh_05ayi")
 script = ExtResource("4_8shxo")
+item = ExtResource("5_73iyf")
 interactable = NodePath("Interactable")
 
 [node name="Interactable" parent="MeshInstance2D" unique_id=658982105 instance=ExtResource("5_s3vqv")]

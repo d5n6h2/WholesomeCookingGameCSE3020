@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LaxativeTopping" format=3 uid="uid://rsia0mj5yswn"]
+
+[ext_resource type="Script" uid="uid://coa76c6tlex8x" path="res://scripts/toppings/laxative_topping.gd" id="1_53utq"]
+
+[resource]
+script = ExtResource("1_53utq")
+name = "Beans"
+value = 50
+wait_time = 0.25
+metadata/_custom_type_script = "uid://coa76c6tlex8x"

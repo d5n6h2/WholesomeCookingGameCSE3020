@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bqjij5dr1tyht"]
+
+[ext_resource type="Script" uid="uid://do4o5f5eispe4" path="res://scripts/food_item.gd" id="1_sfj7s"]
+
+[node name="FoodItemInstance" type="Sprite2D" unique_id=195241127]
+script = ExtResource("1_sfj7s")

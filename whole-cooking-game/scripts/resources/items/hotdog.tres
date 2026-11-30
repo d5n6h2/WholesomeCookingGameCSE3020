@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://djyxp58wruqpp"]
+
+[ext_resource type="Script" uid="uid://bo7vccgnwa3vo" path="res://scripts/item.gd" id="1_6145u"]
+[ext_resource type="Texture2D" uid="uid://bdgyjxjg28g6l" path="res://assets/hotdog3.png" id="2_7igrc"]
+[ext_resource type="Script" uid="uid://b6pgvj2dvjsmo" path="res://scripts/toppings/topping.gd" id="3_1v4dn"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_6145u")
+name = "Hotdog"
+texture = ExtResource("2_7igrc")
+base_value = 679
+metadata/_custom_type_script = "uid://bo7vccgnwa3vo"
