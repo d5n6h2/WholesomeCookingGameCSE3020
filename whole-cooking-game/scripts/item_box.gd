@@ -4,6 +4,7 @@ extends Node2D
 
 @export var item: Resource
 @export var interactable: Interactable
+@export var interaction_time: float = 1.0
 @onready var food_item_scene: PackedScene = preload("uid://bqjij5dr1tyht")
 
 
@@ -17,10 +18,7 @@ func _ready() -> void:
 
 func _on_interact(actor: Actor) -> void:
 	if interactable.is_interactable:
-		if item is Item:
-			actor.receive_food_item(instantiate_food_item(item))
-		elif item is Topping:
-			actor.add_topping(item)
+		actor.grab_food_item(item, self, interaction_time)
 
 
 func instantiate_food_item(_item: Item) -> FoodItem:

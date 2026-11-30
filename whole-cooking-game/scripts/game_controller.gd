@@ -23,7 +23,7 @@ func initialize_scene_controller() -> void:
 
 
 func start() -> void:
-	scene_controller.change_world_2d_scene(&"uid://rdbhb0rns6fp") # uid of main_menu scene
+	scene_controller.change_world_2d_scene(&"uid://rdbhb0rns6fp") # uid of level 1
 	scene_controller.change_gui_scene(&"uid://bqrymejl0bhfr")
 	EventBus.order_complete.connect(_on_order_complete)
 	$Timer.timeout.connect(_on_timer_timeout)

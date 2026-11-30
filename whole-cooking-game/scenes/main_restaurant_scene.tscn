@@ -56,7 +56,7 @@ customer_order_point = NodePath("CustomerOrderPoint")
 
 [node name="CustomerOrderReceivingZone" type="MeshInstance2D" parent="." unique_id=459200307 node_paths=PackedStringArray("level", "interactable")]
 modulate = Color(0.5803922, 1, 0, 0.47058824)
-position = Vector2(290, 8)
+position = Vector2(215, 3)
 scale = Vector2(178.5, 300)
 mesh = SubResource("QuadMesh_6mxr5")
 script = ExtResource("8_vo6u8")
@@ -75,11 +75,12 @@ position = Vector2(-0.25, 0)
 shape = SubResource("RectangleShape2D_05ayi")
 debug_color = Color(0.558161, 0.41983333, 0, 0.41960785)
 
-[node name="ActorOne" type="Node2D" parent="." unique_id=1101958769 node_paths=PackedStringArray("character_body", "interaction_component")]
+[node name="ActorOne" type="Node2D" parent="." unique_id=1101958769 node_paths=PackedStringArray("character_body", "interaction_component", "interaction_timer")]
 position = Vector2(-124, -224)
 script = ExtResource("1_y38uh")
 character_body = NodePath("ActorMovement")
 interaction_component = NodePath("ActorMovement/InteractionComponent")
+interaction_timer = NodePath("InteractionTimer")
 metadata/_custom_type_script = "uid://ihxhwux6mqd6"
 
 [node name="ActorMovement" type="CharacterBody2D" parent="ActorOne" unique_id=135722501]
@@ -96,11 +97,16 @@ mesh = SubResource("SphereMesh_bleyb")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ActorOne/ActorMovement" unique_id=2042906602]
 shape = SubResource("CircleShape2D_v4q6e")
 
-[node name="ActorTwo" type="Node2D" parent="." unique_id=1643284868 node_paths=PackedStringArray("character_body", "interaction_component")]
+[node name="InteractionTimer" type="Timer" parent="ActorOne" unique_id=470924084]
+process_callback = 0
+one_shot = true
+
+[node name="ActorTwo" type="Node2D" parent="." unique_id=1643284868 node_paths=PackedStringArray("character_body", "interaction_component", "interaction_timer")]
 position = Vector2(-111, 218)
 script = ExtResource("1_y38uh")
 character_body = NodePath("ActorMovement")
 interaction_component = NodePath("ActorMovement/InteractionComponent")
+interaction_timer = NodePath("InteractionTimer")
 metadata/_custom_type_script = "uid://ihxhwux6mqd6"
 
 [node name="ActorMovement" type="CharacterBody2D" parent="ActorTwo" unique_id=962118497]
@@ -116,6 +122,10 @@ mesh = SubResource("SphereMesh_bleyb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ActorTwo/ActorMovement" unique_id=1202632321]
 shape = SubResource("CircleShape2D_v4q6e")
+
+[node name="InteractionTimer" type="Timer" parent="ActorTwo" unique_id=2146367141]
+process_callback = 0
+one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1792273983]
 
@@ -147,6 +157,7 @@ mesh = SubResource("QuadMesh_bpvpj")
 script = ExtResource("4_jbowi")
 item = ExtResource("7_sd7fn")
 interactable = NodePath("Interactable")
+interaction_time = 0.5
 
 [node name="Sprite2D" type="Sprite2D" parent="CarolinaReaperBox" unique_id=852464695]
 texture = ExtResource("10_0jb1i")
@@ -195,7 +206,7 @@ vertical_alignment = 1
 
 [node name="MeshInstance2D3" type="MeshInstance2D" parent="Collision" unique_id=1737099177]
 modulate = Color(0.39688927, 0.39688927, 0.39688924, 1)
-position = Vector2(406, 3)
+position = Vector2(349, 4)
 scale = Vector2(29, 659)
 mesh = SubResource("BoxMesh_5u5kh")
 
@@ -226,4 +237,4 @@ shape = SubResource("RectangleShape2D_sd7fn")
 position = Vector2(642, 1)
 
 [node name="CustomerOrderPoint" type="Node2D" parent="." unique_id=2014371451]
-position = Vector2(493, 0)
+position = Vector2(426, -1)

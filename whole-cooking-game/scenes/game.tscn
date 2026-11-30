@@ -45,6 +45,6 @@ max_polyphony = 10
 
 [node name="Timer" type="Timer" parent="." unique_id=99947203]
 process_callback = 0
-wait_time = 30.0
+wait_time = 45.0
 one_shot = true
 script = ExtResource("6_p57ef")

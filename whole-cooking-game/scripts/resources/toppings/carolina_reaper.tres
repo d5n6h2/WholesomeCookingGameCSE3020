@@ -1,11 +1,15 @@
 [gd_resource type="Resource" script_class="SpicyTopping" format=3 uid="uid://dgnwcqa8vyje8"]
 
+[ext_resource type="Texture2D" uid="uid://b1uiclqjsl7rn" path="res://assets/fire.png" id="1_hq2cr"]
 [ext_resource type="Script" uid="uid://ck8wu0m4l0kge" path="res://scripts/toppings/spicy_topping.gd" id="1_iri73"]
+[ext_resource type="Texture2D" uid="uid://biyffoeusntja" path="res://assets/carolina_reaper.png" id="2_p5u4t"]
 
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_iri73")
 name = "Carolina Reaper"
-value = 50
-wait_time = 0.25
+multiplier = 1.25
+icon = ExtResource("2_p5u4t")
+effect_texture = ExtResource("1_hq2cr")
+front = true
 metadata/_custom_type_script = "uid://ck8wu0m4l0kge"

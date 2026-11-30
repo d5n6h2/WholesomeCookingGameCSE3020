@@ -17,7 +17,7 @@ outline_color = Color(0, 0, 0, 1)
 script = ExtResource("1_ktfjk")
 order_sprites = NodePath("OrderSprites")
 
-[node name="FartSprite" type="Sprite2D" parent="." unique_id=1567963054]
+[node name="BackSprite" type="Sprite2D" parent="." unique_id=1567963054]
 unique_name_in_owner = true
 visible = false
 position = Vector2(75.99999, -19.999998)
@@ -28,7 +28,7 @@ texture = ExtResource("3_qj8gj")
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("2_xss0h")
 
-[node name="FireSprite" type="Sprite2D" parent="." unique_id=1116257883]
+[node name="FrontSprite" type="Sprite2D" parent="." unique_id=1116257883]
 unique_name_in_owner = true
 visible = false
 scale = Vector2(0.99999994, 0.99999994)

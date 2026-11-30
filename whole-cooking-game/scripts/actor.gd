@@ -2,10 +2,12 @@ class_name Actor
 extends Node2D
 
 
+
 #region Components
 
 @export var character_body : ActorMovement
 @export var interaction_component : Node2D
+@export var interaction_timer: Timer
 
 #endregion
 
@@ -22,9 +24,6 @@ func _ready() -> void:
 	EventBus.actor_added.emit(self)
 
 
-
-
-#region setters/getters
 
 
 func set_movement_input(input: Vector2) -> void:
@@ -46,12 +45,26 @@ func get_held_item() -> FoodItem:
 	return held_item
 
 
-func receive_food_item(food_item: FoodItem) -> void:
-	if held_item:
+func grab_food_item(item: Resource, item_box: ItemBox, interaction_time: float) -> void:
+	if not interaction_timer.is_stopped():
 		return
-	character_body.add_child(food_item)
+	interaction_timer.wait_time = interaction_time
+	interaction_timer.start()
+	await interaction_timer.timeout
+	if item is Item:
+		receive_food_item(item_box.instantiate_food_item(item))
+	elif item is Topping:
+		add_topping(item)
+
+
+func receive_food_item(food_item: FoodItem) -> void:
+	if held_item or not interaction_timer.is_stopped():
+		return
+	add_child(food_item)
 	held_item = food_item
+	#held_item.z_index -= 1
 	held_item.global_position = character_body.global_position
+	held_item.hold(character_body)
 
 
 func give_order(receiver: Customer) -> void:
@@ -59,10 +72,7 @@ func give_order(receiver: Customer) -> void:
 	held_item = null
 
 
-
 func add_topping(topping: Topping) -> void:
-	if not held_item:
+	if not held_item or not interaction_timer.is_stopped():
 		return
 	held_item.add_topping(topping)
-
-#endregion

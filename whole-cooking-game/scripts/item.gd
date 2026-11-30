@@ -16,9 +16,9 @@ var value : int = 0:
 func setup() -> void:
 	value = base_value
 	for topping in toppings:
-		value += topping.value
+		value = floori(value * topping.multiplier)
 
 
 func add_topping(topping: Topping) -> void:
 	toppings.append(topping)
-	value += topping.value
+	value = floori(value * topping.multiplier)
