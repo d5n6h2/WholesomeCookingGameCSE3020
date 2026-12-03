@@ -21,8 +21,6 @@ gui = NodePath("CanvasLayer/GUI")
 
 [node name="World2D" type="Node2D" parent="." unique_id=70902429]
 
-[node name="Camera2D" type="Camera2D" parent="World2D" unique_id=1997874531]
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=843880112]
 
 [node name="GUI" type="Control" parent="CanvasLayer" unique_id=616707214]
@@ -55,6 +53,6 @@ stream = SubResource("AudioStreamRandomizer_s7sig")
 
 [node name="Timer" type="Timer" parent="." unique_id=99947203]
 process_callback = 0
-wait_time = 45.0
+wait_time = 5.0
 one_shot = true
 script = ExtResource("6_p57ef")

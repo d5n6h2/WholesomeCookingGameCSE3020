@@ -9,7 +9,7 @@ func spawn_label(number : int) -> void:
 	
 	var dollars: int = floori(number/100)
 	var cents: int = abs(number%100)
-	new_label.text = "$%d.%02d" % [dollars, cents]
+	new_label.text = "+$%d.%02d" % [dollars, cents]
 	new_label.label_settings = label_settings.duplicate()
 	new_label.z_index = 1000
 	new_label.pivot_offset_ratio = Vector2(0.5, 1.0)

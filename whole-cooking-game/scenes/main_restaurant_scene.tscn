@@ -41,18 +41,24 @@ size = Vector2(100, 100)
 [sub_resource type="CircleShape2D" id="CircleShape2D_5u5kh"]
 radius = 112.01
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a3ygh"]
+size = Vector2(1176, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bpvpj"]
+size = Vector2(20, 777)
+
 [sub_resource type="BoxMesh" id="BoxMesh_5u5kh"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sd7fn"]
-size = Vector2(28, 668.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4fsrr"]
+size = Vector2(34, 777)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5u5kh"]
-size = Vector2(1178, 20)
-
-[node name="RestaurantLevel" type="Node2D" unique_id=1909120556 node_paths=PackedStringArray("customer_spawn_point", "customer_order_point")]
+[node name="RestaurantLevel" type="Node2D" unique_id=1909120556 node_paths=PackedStringArray("customer_spawn_point", "customer_order_point", "camera", "actor_one", "actor_two")]
 script = ExtResource("1_5qlhv")
 customer_spawn_point = NodePath("CustomerSpawnPoint")
 customer_order_point = NodePath("CustomerOrderPoint")
+camera = NodePath("Camera2D")
+actor_one = NodePath("ActorOne")
+actor_two = NodePath("ActorTwo")
 
 [node name="CustomerOrderReceivingZone" type="MeshInstance2D" parent="." unique_id=459200307 node_paths=PackedStringArray("level", "interactable")]
 modulate = Color(0.5803922, 1, 0, 0.47058824)
@@ -65,7 +71,7 @@ interactable = NodePath("Interactable")
 
 [node name="Interactable" type="Area2D" parent="CustomerOrderReceivingZone" unique_id=574987755]
 scale = Vector2(0.005602241, 0.0033333334)
-collision_layer = 2
+collision_layer = 0
 collision_mask = 0
 script = ExtResource("9_5qlhv")
 metadata/_custom_type_script = "uid://dw7txr3btn5ox"
@@ -128,6 +134,8 @@ process_callback = 0
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1792273983]
+position_smoothing_enabled = true
+position_smoothing_speed = 15.0
 
 [node name="HotDogBox" type="MeshInstance2D" parent="." unique_id=1634788267 node_paths=PackedStringArray("interactable")]
 position = Vector2(-524, 14)
@@ -204,34 +212,44 @@ vertical_alignment = 1
 
 [node name="Collision" type="Node2D" parent="." unique_id=1213228866]
 
-[node name="MeshInstance2D3" type="MeshInstance2D" parent="Collision" unique_id=1737099177]
+[node name="StaticBody2D" type="StaticBody2D" parent="Collision" unique_id=613477848]
+position = Vector2(-10, -338)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/StaticBody2D" unique_id=393219657]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_a3ygh")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Collision" unique_id=81391608]
+position = Vector2(-3, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/StaticBody2D2" unique_id=1101881456]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_a3ygh")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Collision" unique_id=1208047644]
+position = Vector2(588, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/StaticBody2D3" unique_id=209943884]
+shape = SubResource("RectangleShape2D_bpvpj")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Collision" unique_id=2058342633]
+position = Vector2(-591, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/StaticBody2D4" unique_id=863152542]
+shape = SubResource("RectangleShape2D_bpvpj")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="Collision" unique_id=1718588717]
+position = Vector2(349, 33)
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="Collision/StaticBody2D5" unique_id=1737099177]
 modulate = Color(0.39688927, 0.39688927, 0.39688924, 1)
-position = Vector2(349, 4)
+position = Vector2(0, -29)
 scale = Vector2(29, 659)
 mesh = SubResource("BoxMesh_5u5kh")
 
-[node name="CollisionShape2D5" type="CollisionShape2D" parent="Collision/MeshInstance2D3" unique_id=2063933634]
-position = Vector2(-0.051724136, -0.008345978)
-scale = Vector2(0.03448276, 0.0015174507)
-shape = SubResource("RectangleShape2D_sd7fn")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision" unique_id=338013976]
-position = Vector2(-7, -338)
-shape = SubResource("RectangleShape2D_5u5kh")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Collision" unique_id=2126649796]
-position = Vector2(8, 335)
-shape = SubResource("RectangleShape2D_5u5kh")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Collision" unique_id=150422003]
-position = Vector2(587, 2.75)
-shape = SubResource("RectangleShape2D_sd7fn")
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Collision" unique_id=480973873]
-position = Vector2(-593, 9)
-shape = SubResource("RectangleShape2D_sd7fn")
-
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=35107198]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/StaticBody2D5" unique_id=15821389]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_4fsrr")
 
 [node name="CustomerSpawnPoint" type="Node2D" parent="." unique_id=1397714796]
 position = Vector2(642, 1)

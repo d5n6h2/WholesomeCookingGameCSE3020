@@ -67,10 +67,12 @@ func hide_effect_sprites() -> void:
 func perform_effect(topping: Topping) -> void:
 	$Sprite2D.texture = load("uid://bluk34xep5vcx")
 	var value = base_value
+	var old_value = value
 	for i in topping.activation_count:
 		show_effect_sprite(topping)
+		old_value = value
 		value *= topping.multiplier
-		%DamageNumberSpawner.spawn_label(value)
+		%DamageNumberSpawner.spawn_label(value - old_value)
 		EventBus.request_sound.emit(&"ExplosionSound")
 		EventBus.request_sound.emit(&"ClinkSound")
 		await get_tree().create_timer(topping.wait_time).timeout
