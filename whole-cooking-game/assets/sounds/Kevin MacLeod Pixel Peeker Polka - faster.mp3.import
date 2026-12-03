@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bqh4qsr12he3u"
+path="res://.godot/imported/Kevin MacLeod Pixel Peeker Polka - faster.mp3-198ab52ba5a3d665b337e8dea78dbef3.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/Kevin MacLeod Pixel Peeker Polka - faster.mp3"
+dest_files=["res://.godot/imported/Kevin MacLeod Pixel Peeker Polka - faster.mp3-198ab52ba5a3d665b337e8dea78dbef3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
