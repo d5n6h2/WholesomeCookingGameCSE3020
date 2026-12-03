@@ -6,6 +6,13 @@
 [ext_resource type="AudioStream" uid="uid://crct6pjlbkdph" path="res://assets/sounds/bithuh-vine-boom-392646.mp3" id="4_lbhrr"]
 [ext_resource type="AudioStream" uid="uid://da232k2s42ar8" path="res://assets/sounds/dragon-studio-pop-402324.mp3" id="5_iywne"]
 [ext_resource type="Script" uid="uid://msb3dy1rt582" path="res://scripts/timer.gd" id="6_p57ef"]
+[ext_resource type="AudioStream" uid="uid://dqgj61u2enoyu" path="res://assets/sounds/metalclunk.mp3" id="6_u5sy4"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_s7sig"]
+playback_mode = 2
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("6_u5sy4")
 
 [node name="GameController" type="Node" unique_id=1289521244 node_paths=PackedStringArray("world_2d", "gui")]
 script = ExtResource("1_yqjtg")
@@ -42,6 +49,9 @@ max_polyphony = 5
 [node name="PopSound" type="AudioStreamPlayer" parent="SoundController" unique_id=375629966]
 stream = ExtResource("5_iywne")
 max_polyphony = 10
+
+[node name="ClinkSound" type="AudioStreamPlayer" parent="SoundController" unique_id=1097411284]
+stream = SubResource("AudioStreamRandomizer_s7sig")
 
 [node name="Timer" type="Timer" parent="." unique_id=99947203]
 process_callback = 0

@@ -18,7 +18,7 @@ func move_to_position(new_position: Vector2) -> void:
 	if not new_position:
 		return
 	var tween = create_tween()
-	tween.tween_property(self, "global_position", new_position, counter_transition_time).set_trans(Tween.TRANS_BOUNCE)
+	tween.tween_property(self, "global_position", new_position, counter_transition_time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	order()
 
 
@@ -71,16 +71,7 @@ func perform_effect(topping: Topping) -> void:
 		show_effect_sprite(topping)
 		value *= topping.multiplier
 		%DamageNumberSpawner.spawn_label(value)
-		EventBus.request_sound.emit("explosionsound")
-		await get_tree().create_timer(topping.wait_time).timeout
-		hide_effect_sprites()
-
-
-func spicy_explode(topping: Topping) -> void:
-	$Sprite2D.texture = load("uid://bluk34xep5vcx")
-	for i in topping.activation_count:
-		show_effect_sprite(topping)
-		%DamageNumberSpawner.spawn_label(topping.value)
-		EventBus.request_sound.emit("explosionsound")
+		EventBus.request_sound.emit(&"ExplosionSound")
+		EventBus.request_sound.emit(&"ClinkSound")
 		await get_tree().create_timer(topping.wait_time).timeout
 		hide_effect_sprites()

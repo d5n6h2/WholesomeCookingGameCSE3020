@@ -46,11 +46,6 @@ func get_held_item() -> FoodItem:
 
 
 func grab_food_item(item: Resource, item_box: ItemBox, interaction_time: float) -> void:
-	if not interaction_timer.is_stopped():
-		return
-	interaction_timer.wait_time = interaction_time
-	interaction_timer.start()
-	await interaction_timer.timeout
 	if item is Item:
 		receive_food_item(item_box.instantiate_food_item(item))
 	elif item is Topping:
@@ -58,13 +53,14 @@ func grab_food_item(item: Resource, item_box: ItemBox, interaction_time: float) 
 
 
 func receive_food_item(food_item: FoodItem) -> void:
-	if held_item or not interaction_timer.is_stopped():
+	if held_item:
 		return
 	add_child(food_item)
 	held_item = food_item
 	#held_item.z_index -= 1
 	held_item.global_position = character_body.global_position
 	held_item.hold(character_body)
+	EventBus.request_sound.emit("PopSound")
 
 
 func give_order(receiver: Customer) -> void:
@@ -73,6 +69,7 @@ func give_order(receiver: Customer) -> void:
 
 
 func add_topping(topping: Topping) -> void:
-	if not held_item or not interaction_timer.is_stopped():
+	if not held_item:
 		return
 	held_item.add_topping(topping)
+	EventBus.request_sound.emit("PopSound")

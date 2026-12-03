@@ -47,6 +47,5 @@ func set_interact_input(input: bool) -> void:
 	if current_interactions:
 		can_interact = false
 		await current_interactions[0].interact.call(actor)
-		EventBus.request_sound.emit("popsound")
 		
 		can_interact = true
