@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://dqgj61u2enoyu" path="res://assets/sounds/metalclunk.mp3" id="6_u5sy4"]
 [ext_resource type="AudioStream" uid="uid://cy6g75uegbq1s" path="res://assets/sounds/fart.mp3" id="7_gee14"]
 [ext_resource type="AudioStream" uid="uid://dt00yy7368cgt" path="res://assets/sounds/universfield-failure-trumpet-242645.mp3" id="8_0tnpc"]
-[ext_resource type="AudioStream" uid="uid://bqh4qsr12he3u" path="res://assets/sounds/Kevin MacLeod Pixel Peeker Polka - faster.mp3" id="9_vtaks"]
+[ext_resource type="AudioStream" uid="uid://cjgwtyfl5210q" path="res://assets/sounds/kevin Macleod .mp3" id="9_vtaks"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_s7sig"]
 playback_mode = 2
@@ -72,10 +72,10 @@ bus = &"Sounds"
 
 [node name="Song" type="AudioStreamPlayer" parent="SoundController" unique_id=539737395]
 stream = ExtResource("9_vtaks")
-volume_db = -14.596
-pitch_scale = 0.41
+volume_db = -10.0
 autoplay = true
 bus = &"Music"
+parameters/looping = true
 
 [node name="Timer" type="Timer" parent="." unique_id=99947203]
 process_callback = 0

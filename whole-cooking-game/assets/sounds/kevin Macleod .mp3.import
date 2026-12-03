@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cjgwtyfl5210q"
+path="res://.godot/imported/kevin Macleod .mp3-35ddefb5987404691d8d7656e754c18f.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/kevin Macleod .mp3"
+dest_files=["res://.godot/imported/kevin Macleod .mp3-35ddefb5987404691d8d7656e754c18f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
