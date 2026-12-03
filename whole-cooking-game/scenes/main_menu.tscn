@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://w0eod51pi0ot" path="res://scripts/main_menu.gd" id="1_yesop"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_40ut7"]
-bg_color = Color(0.6, 0.7882353, 0.5686275, 1)
+bg_color = Color(0.12500358, 0.19934267, 0.11289487, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbhqg"]
 bg_color = Color(0.17254902, 0.64705884, 0.21960784, 1)

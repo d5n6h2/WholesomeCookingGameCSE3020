@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://bqrymejl0bhfr"]
 
 [ext_resource type="Script" uid="uid://uj5wvawl42r4" path="res://scripts/restaurant_ui.gd" id="1_m8ful"]
+[ext_resource type="PackedScene" uid="uid://mmu56be15k2r" path="res://scenes/base_style_box.tscn" id="2_apdeu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bfbl0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wa0ol"]
 
 [node name="RestaurantUI" type="Control" unique_id=1732912774 node_paths=PackedStringArray("timer_label", "money_label")]
 layout_mode = 3
@@ -37,6 +42,10 @@ theme_override_constants/margin_bottom = 100
 
 [node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1005003905]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bfbl0")
+
+[node name="BaseStyleBox" parent="MarginContainer/VBoxContainer/MarginContainer/Panel" unique_id=663666539 instance=ExtResource("2_apdeu")]
+position = Vector2(147, 26)
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MarginContainer/Panel" unique_id=2112605572]
 layout_mode = 1
@@ -52,6 +61,8 @@ theme_override_constants/margin_bottom = 10
 
 [node name="TimerRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" unique_id=482173179]
 layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 20
 text = "Timer: 0s"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -95,6 +106,10 @@ theme_override_constants/margin_bottom = 550
 
 [node name="Panel" type="Panel" parent="MarginContainer/MarginContainer" unique_id=1082308210]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wa0ol")
+
+[node name="BaseStyleBox" parent="MarginContainer/MarginContainer/Panel" unique_id=6177365 instance=ExtResource("2_apdeu")]
+position = Vector2(126, 37)
 
 [node name="MoneyRichTextLabel" type="RichTextLabel" parent="MarginContainer/MarginContainer/Panel" unique_id=603479220]
 unique_name_in_owner = true
@@ -104,6 +119,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/outline_size = 4
 text = "Money: $0.00"
 horizontal_alignment = 1
 vertical_alignment = 1

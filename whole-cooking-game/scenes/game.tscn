@@ -8,12 +8,19 @@
 [ext_resource type="Script" uid="uid://msb3dy1rt582" path="res://scripts/timer.gd" id="6_p57ef"]
 [ext_resource type="AudioStream" uid="uid://dqgj61u2enoyu" path="res://assets/sounds/metalclunk.mp3" id="6_u5sy4"]
 [ext_resource type="AudioStream" uid="uid://cy6g75uegbq1s" path="res://assets/sounds/fart.mp3" id="7_gee14"]
+[ext_resource type="AudioStream" uid="uid://dt00yy7368cgt" path="res://assets/sounds/universfield-failure-trumpet-242645.mp3" id="8_0tnpc"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_s7sig"]
 playback_mode = 2
 random_pitch = 1.0594631
 streams_count = 1
 stream_0/stream = ExtResource("6_u5sy4")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_846g6"]
+playback_mode = 2
+random_pitch = 1.005793
+streams_count = 1
+stream_0/stream = ExtResource("7_gee14")
 
 [node name="GameController" type="Node" unique_id=1289521244 node_paths=PackedStringArray("world_2d", "gui")]
 script = ExtResource("1_yqjtg")
@@ -53,11 +60,14 @@ max_polyphony = 10
 stream = SubResource("AudioStreamRandomizer_s7sig")
 
 [node name="FartSound" type="AudioStreamPlayer" parent="SoundController" unique_id=71106657]
-stream = ExtResource("7_gee14")
+stream = SubResource("AudioStreamRandomizer_846g6")
 max_polyphony = 10
+
+[node name="SadTrumpetSound" type="AudioStreamPlayer" parent="SoundController" unique_id=269387327]
+stream = ExtResource("8_0tnpc")
 
 [node name="Timer" type="Timer" parent="." unique_id=99947203]
 process_callback = 0
-wait_time = 5.0
+wait_time = 10.0
 one_shot = true
 script = ExtResource("6_p57ef")

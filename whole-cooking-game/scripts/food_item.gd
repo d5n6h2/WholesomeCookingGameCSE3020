@@ -55,6 +55,7 @@ func add_topping(topping: Topping) -> void:
 func consume(customer: Customer) -> void:
 	for topping in item.toppings:
 		topping.activate(customer)
+		await customer.effect_complete
 		await get_tree().create_timer(consumption_delay).timeout
 	customer.complete_order()
 
@@ -65,6 +66,7 @@ func get_toppings() -> Array[Topping]:
 
 func get_value() -> int:
 	return item.value
+
 
 func get_base_value() -> int:
 	return item.base_value

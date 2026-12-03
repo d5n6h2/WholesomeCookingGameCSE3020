@@ -8,7 +8,7 @@
 resource_local_to_scene = true
 script = ExtResource("1_iri73")
 name = "Carolina Reaper"
-multiplier = 1.25
+multiplier = 1.05
 icon = ExtResource("2_p5u4t")
 effect_texture = ExtResource("1_hq2cr")
 front = true

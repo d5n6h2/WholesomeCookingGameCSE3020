@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://mmu56be15k2r"]
+
+[ext_resource type="Script" uid="uid://dwc387y5l6c7j" path="res://scripts/base_style_box.gd" id="1_wa0ol"]
+
+[node name="BaseStyleBox" type="Node2D" unique_id=663666539]
+script = ExtResource("1_wa0ol")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=2073029536]
+color = Color(0, 0.260332, 0.0052574906, 1)
+polygon = PackedVector2Array(-86, -28, 103, -28, 145, 33, -130, 29)
+uv = PackedVector2Array(-184, 167, 131, 166, 81, 240, -131, 240)

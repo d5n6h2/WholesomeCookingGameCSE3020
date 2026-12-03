@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_53utq")
 name = "Beans"
-multiplier = 1.15
+multiplier = 1.05
 icon = ExtResource("2_vdpdu")
 effect_texture = ExtResource("1_swd7s")
 position_offset = Vector2(70, 0)

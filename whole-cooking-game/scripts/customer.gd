@@ -6,6 +6,7 @@ extends Node2D
 
 
 signal finished
+signal effect_complete
 
 
 var counter_transition_time: float = 0.5
@@ -68,6 +69,9 @@ func perform_effect(topping: Topping) -> void:
 	$Sprite2D.texture = load("uid://bluk34xep5vcx")
 	var value = base_value
 	var old_value = value
+	
+	var wait_time = clampf(topping.wait_time/topping.activation_count, 0.1, 1.0)
+	
 	for i in topping.activation_count:
 		show_effect_sprite(topping)
 		old_value = value
@@ -77,5 +81,7 @@ func perform_effect(topping: Topping) -> void:
 		EventBus.request_sound.emit(&"ClinkSound")
 		for sound in topping.sounds:
 			EventBus.request_sound.emit(sound)
-		await get_tree().create_timer(topping.wait_time).timeout
+		await get_tree().create_timer(wait_time).timeout
 		hide_effect_sprites()
+		await get_tree().create_timer(wait_time).timeout
+	effect_complete.emit()

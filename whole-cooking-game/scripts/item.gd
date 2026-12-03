@@ -20,5 +20,9 @@ func setup() -> void:
 
 
 func add_topping(topping: Topping) -> void:
-	toppings.append(topping)
+	if toppings.has(topping):
+		var index: int = toppings.find(topping)
+		toppings[index].activation_count += 1
+	else:
+		toppings.append(topping)
 	value = floori(value * topping.multiplier)

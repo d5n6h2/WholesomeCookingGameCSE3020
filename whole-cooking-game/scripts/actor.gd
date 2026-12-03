@@ -73,3 +73,8 @@ func add_topping(topping: Topping) -> void:
 		return
 	held_item.add_topping(topping)
 	EventBus.request_sound.emit("PopSound")
+
+
+func prepare_order(order_point: Vector2) -> void:
+	var tween = create_tween()
+	tween.tween_property(character_body, "global_position", order_point, 0.5).set_trans(Tween.TRANS_CUBIC)

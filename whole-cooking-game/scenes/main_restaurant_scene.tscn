@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://d3573q2kswngu" path="res://scripts/main_restaurant_scene.gd" id="1_5qlhv"]
 [ext_resource type="Script" uid="uid://ihxhwux6mqd6" path="res://scripts/actor.gd" id="1_y38uh"]
+[ext_resource type="Texture2D" uid="uid://75q78ktcek6u" path="res://assets/bg.png" id="2_hvh3r"]
 [ext_resource type="Script" uid="uid://c87r5bubkdt3c" path="res://scripts/actor_movement.gd" id="2_tcwkf"]
 [ext_resource type="PackedScene" uid="uid://bgtmmv8eby8n4" path="res://scenes/interaction_component.tscn" id="3_sd7fn"]
 [ext_resource type="Script" uid="uid://cgn3g51dmg3ap" path="res://scripts/item_box.gd" id="4_jbowi"]
 [ext_resource type="Resource" uid="uid://djyxp58wruqpp" path="res://scripts/resources/items/hotdog.tres" id="5_tcwkf"]
 [ext_resource type="PackedScene" uid="uid://b2sovplcg6xa4" path="res://scenes/interactable.tscn" id="5_vo6u8"]
+[ext_resource type="Texture2D" uid="uid://ck4cnlorjqc4y" path="res://assets/clker-free-vector-images-prisoner-296515_640.png" id="7_4fsrr"]
 [ext_resource type="Texture2D" uid="uid://bdgyjxjg28g6l" path="res://assets/hotdog3.png" id="7_6mxr5"]
 [ext_resource type="Resource" uid="uid://dgnwcqa8vyje8" path="res://scripts/resources/toppings/carolina_reaper.tres" id="7_sd7fn"]
 [ext_resource type="Script" uid="uid://dlwsh316d40o1" path="res://scripts/customer_order_receiving_zone.gd" id="8_vo6u8"]
@@ -19,9 +21,15 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_05ayi"]
 size = Vector2(177, 298)
 
-[sub_resource type="SphereMesh" id="SphereMesh_bleyb"]
-radius = 32.5
-height = 65.0
+[sub_resource type="Gradient" id="Gradient_hvh3r"]
+interpolation_mode = 1
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5u5kh"]
+gradient = SubResource("Gradient_hvh3r")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8608696, 0.20869565)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v4q6e"]
 radius = 33.01515
@@ -60,6 +68,16 @@ camera = NodePath("Camera2D")
 actor_one = NodePath("ActorOne")
 actor_two = NodePath("ActorTwo")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=610215198]
+offset_left = -1308.0
+offset_top = -766.0
+offset_right = 2000.0
+offset_bottom = 678.0
+color = Color(0.051970966, 0.05197096, 0.05197095, 1)
+
+[node name="Bg" type="Sprite2D" parent="." unique_id=786116042]
+texture = ExtResource("2_hvh3r")
+
 [node name="CustomerOrderReceivingZone" type="MeshInstance2D" parent="." unique_id=459200307 node_paths=PackedStringArray("level", "interactable")]
 modulate = Color(0.5803922, 1, 0, 0.47058824)
 position = Vector2(215, 3)
@@ -97,8 +115,14 @@ metadata/_custom_type_script = "uid://c87r5bubkdt3c"
 [node name="InteractionComponent" parent="ActorOne/ActorMovement" unique_id=579036710 node_paths=PackedStringArray("actor") instance=ExtResource("3_sd7fn")]
 actor = NodePath("../..")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="ActorOne/ActorMovement" unique_id=1350964229]
-mesh = SubResource("SphereMesh_bleyb")
+[node name="Sprite2D" type="Sprite2D" parent="ActorOne/ActorMovement" unique_id=1776559856]
+clip_children = 1
+scale = Vector2(1.2, 1.2)
+texture = SubResource("GradientTexture2D_5u5kh")
+
+[node name="Sprite2D" type="Sprite2D" parent="ActorOne/ActorMovement/Sprite2D" unique_id=1313669209]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_4fsrr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ActorOne/ActorMovement" unique_id=2042906602]
 shape = SubResource("CircleShape2D_v4q6e")
@@ -123,8 +147,14 @@ metadata/_custom_type_script = "uid://c87r5bubkdt3c"
 [node name="InteractionComponent" parent="ActorTwo/ActorMovement" unique_id=1510513139 node_paths=PackedStringArray("actor") instance=ExtResource("3_sd7fn")]
 actor = NodePath("../..")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="ActorTwo/ActorMovement" unique_id=898966488]
-mesh = SubResource("SphereMesh_bleyb")
+[node name="Sprite2D" type="Sprite2D" parent="ActorTwo/ActorMovement" unique_id=982525206]
+clip_children = 1
+scale = Vector2(1.2, 1.2)
+texture = SubResource("GradientTexture2D_5u5kh")
+
+[node name="Sprite2D" type="Sprite2D" parent="ActorTwo/ActorMovement/Sprite2D" unique_id=271541151]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_4fsrr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ActorTwo/ActorMovement" unique_id=1202632321]
 shape = SubResource("CircleShape2D_v4q6e")
@@ -138,7 +168,8 @@ position_smoothing_enabled = true
 position_smoothing_speed = 15.0
 
 [node name="HotDogBox" type="MeshInstance2D" parent="." unique_id=1634788267 node_paths=PackedStringArray("interactable")]
-position = Vector2(-524, 14)
+position = Vector2(-502, 1)
+scale = Vector2(0.6, 0.6)
 mesh = SubResource("QuadMesh_05ayi")
 script = ExtResource("4_jbowi")
 item = ExtResource("5_tcwkf")
@@ -160,7 +191,8 @@ scale = Vector2(1, 1.0000001)
 shape = SubResource("RectangleShape2D_ty0x5")
 
 [node name="CarolinaReaperBox" type="MeshInstance2D" parent="." unique_id=799995184 node_paths=PackedStringArray("interactable")]
-position = Vector2(-297, 9)
+position = Vector2(-344, 1)
+scale = Vector2(0.6, 0.6)
 mesh = SubResource("QuadMesh_bpvpj")
 script = ExtResource("4_jbowi")
 item = ExtResource("7_sd7fn")
@@ -182,7 +214,8 @@ scale = Vector2(1, 1.0000001)
 shape = SubResource("RectangleShape2D_ty0x5")
 
 [node name="LaxBox" type="MeshInstance2D" parent="." unique_id=1251155264 node_paths=PackedStringArray("interactable")]
-position = Vector2(-76, 9)
+position = Vector2(-179, 1)
+scale = Vector2(0.6, 0.6)
 mesh = SubResource("QuadMesh_bpvpj")
 script = ExtResource("4_jbowi")
 item = ExtResource("13_bpvpj")
@@ -256,3 +289,9 @@ position = Vector2(1115, 1)
 
 [node name="CustomerOrderPoint" type="Node2D" parent="." unique_id=2014371451]
 position = Vector2(426, -1)
+
+[node name="ActorOneOrderPoint" type="Node2D" parent="." unique_id=1271257906]
+position = Vector2(216, -77)
+
+[node name="ActorTwoOrderPoint" type="Node2D" parent="." unique_id=281675433]
+position = Vector2(217, 72)
