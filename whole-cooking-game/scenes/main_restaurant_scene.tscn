@@ -252,7 +252,7 @@ position = Vector2(2, 0)
 shape = SubResource("RectangleShape2D_4fsrr")
 
 [node name="CustomerSpawnPoint" type="Node2D" parent="." unique_id=1397714796]
-position = Vector2(642, 1)
+position = Vector2(1115, 1)
 
 [node name="CustomerOrderPoint" type="Node2D" parent="." unique_id=2014371451]
 position = Vector2(426, -1)

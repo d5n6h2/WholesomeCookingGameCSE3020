@@ -8,7 +8,7 @@ extends Node2D
 signal finished
 
 
-var counter_transition_time: float = 1.0
+var counter_transition_time: float = 0.5
 var receive_order_time: float = 0.25
 var payment: int = 0
 var base_value: int = 0
@@ -75,5 +75,7 @@ func perform_effect(topping: Topping) -> void:
 		%DamageNumberSpawner.spawn_label(value - old_value)
 		EventBus.request_sound.emit(&"ExplosionSound")
 		EventBus.request_sound.emit(&"ClinkSound")
+		for sound in topping.sounds:
+			EventBus.request_sound.emit(sound)
 		await get_tree().create_timer(topping.wait_time).timeout
 		hide_effect_sprites()

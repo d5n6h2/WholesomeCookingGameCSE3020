@@ -11,4 +11,5 @@ multiplier = 1.15
 icon = ExtResource("2_vdpdu")
 effect_texture = ExtResource("1_swd7s")
 position_offset = Vector2(70, 0)
+sounds = Array[String](["fartsound"])
 metadata/_custom_type_script = "uid://coa76c6tlex8x"

@@ -12,6 +12,8 @@ extends Resource
 @export var effect_texture: CompressedTexture2D
 @export var position_offset:= Vector2.ZERO
 @export var front: bool = false
+@export_group("Sounds")
+@export var sounds: Array[String] = []
 
 
 @abstract

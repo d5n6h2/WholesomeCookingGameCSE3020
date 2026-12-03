@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://da232k2s42ar8" path="res://assets/sounds/dragon-studio-pop-402324.mp3" id="5_iywne"]
 [ext_resource type="Script" uid="uid://msb3dy1rt582" path="res://scripts/timer.gd" id="6_p57ef"]
 [ext_resource type="AudioStream" uid="uid://dqgj61u2enoyu" path="res://assets/sounds/metalclunk.mp3" id="6_u5sy4"]
+[ext_resource type="AudioStream" uid="uid://cy6g75uegbq1s" path="res://assets/sounds/fart.mp3" id="7_gee14"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_s7sig"]
 playback_mode = 2
@@ -50,6 +51,10 @@ max_polyphony = 10
 
 [node name="ClinkSound" type="AudioStreamPlayer" parent="SoundController" unique_id=1097411284]
 stream = SubResource("AudioStreamRandomizer_s7sig")
+
+[node name="FartSound" type="AudioStreamPlayer" parent="SoundController" unique_id=71106657]
+stream = ExtResource("7_gee14")
+max_polyphony = 10
 
 [node name="Timer" type="Timer" parent="." unique_id=99947203]
 process_callback = 0
