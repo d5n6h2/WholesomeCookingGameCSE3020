@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bqrymejl0bhfr"]
+
+[ext_resource type="Script" uid="uid://uj5wvawl42r4" path="res://scripts/restaurant_ui.gd" id="1_m8ful"]
+
+[node name="RestaurantUI" type="Control" unique_id=1732912774 node_paths=PackedStringArray("timer_label", "money_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m8ful")
+timer_label = NodePath("MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer/TimerRichTextLabel")
+money_label = NodePath("MarginContainer/MarginContainer/Panel/MoneyRichTextLabel")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=8869536]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1975822521]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1537400381]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 400
+theme_override_constants/margin_right = 400
+theme_override_constants/margin_bottom = 100
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1005003905]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MarginContainer/Panel" unique_id=2112605572]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="TimerRichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/MarginContainer/Panel/MarginContainer" unique_id=482173179]
+layout_mode = 2
+text = "Timer: 0s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1894058570]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1763534882]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1078473967]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer4" unique_id=529960005]
+layout_mode = 2
+
+[node name="PlayerOneKeybinds" type="RichTextLabel" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer" unique_id=899809163]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Move: ESDF
+Interact: Left Shift"
+
+[node name="PlayerOneKeybinds2" type="RichTextLabel" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer" unique_id=612331810]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerTwoKeybinds" type="RichTextLabel" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer" unique_id=1686887061]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Move: Arrow Keys
+Interact: Right Ctrl"
+horizontal_alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=410940227]
+layout_mode = 2
+theme_override_constants/margin_right = 850
+theme_override_constants/margin_bottom = 550
+
+[node name="Panel" type="Panel" parent="MarginContainer/MarginContainer" unique_id=1082308210]
+layout_mode = 2
+
+[node name="MoneyRichTextLabel" type="RichTextLabel" parent="MarginContainer/MarginContainer/Panel" unique_id=603479220]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Money: $0.00"
+horizontal_alignment = 1
+vertical_alignment = 1

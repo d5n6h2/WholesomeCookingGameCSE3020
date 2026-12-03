@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://bfgrf7cq8itvi"]
+
+[ext_resource type="Script" uid="uid://b47gtd281cql3" path="res://scripts/customer.gd" id="1_ktfjk"]
+[ext_resource type="Texture2D" uid="uid://b1uiclqjsl7rn" path="res://assets/fire.png" id="2_846g6"]
+[ext_resource type="Texture2D" uid="uid://bc8e5p2v6ehex" path="res://assets/customer_happy.png" id="2_xss0h"]
+[ext_resource type="Texture2D" uid="uid://bdgyjxjg28g6l" path="res://assets/hotdog3.png" id="3_8qg4y"]
+[ext_resource type="Texture2D" uid="uid://dsab8dggsw4k4" path="res://assets/fart.png" id="3_qj8gj"]
+[ext_resource type="Script" uid="uid://bwm8i0pyi6pv1" path="res://scripts/damage_number_spawner.gd" id="4_rjbu2"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_5u5kh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rjbu2"]
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Customer" type="Node2D" unique_id=1453410922 node_paths=PackedStringArray("order_sprites")]
+script = ExtResource("1_ktfjk")
+order_sprites = NodePath("OrderSprites")
+
+[node name="BackSprite" type="Sprite2D" parent="." unique_id=1567963054]
+unique_name_in_owner = true
+visible = false
+position = Vector2(75.99999, -19.999998)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("3_qj8gj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=219356927]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_xss0h")
+
+[node name="FrontSprite" type="Sprite2D" parent="." unique_id=1116257883]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_846g6")
+
+[node name="OrderSprites" type="Node2D" parent="." unique_id=1002034418]
+visible = false
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="OrderSprites" unique_id=1309890621]
+position = Vector2(30, -142)
+scale = Vector2(100.11341, 89.000015)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D" unique_id=447976296]
+position = Vector2(-0.39954692, -0.25280905)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D" unique_id=1838682017]
+position = Vector2(-0.67922974, 0.039325714)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D4" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D" unique_id=168678024]
+position = Vector2(-0.3496036, 0.21910101)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="OrderSprite" type="Sprite2D" parent="OrderSprites/MeshInstance2D/MeshInstance2D4" unique_id=2134890889]
+position = Vector2(-0.03995465, -0.207865)
+scale = Vector2(0.009988673, 0.011235954)
+texture = ExtResource("3_8qg4y")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="OrderSprites" unique_id=1466585388]
+position = Vector2(10.999996, -45.999996)
+scale = Vector2(10, 8.89)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D2" unique_id=609577511]
+position = Vector2(-0.39954692, -0.25280905)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D2" unique_id=388763190]
+position = Vector2(-0.67922974, 0.039325714)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D4" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D2" unique_id=159942316]
+position = Vector2(-0.3496036, 0.21910101)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="OrderSprites" unique_id=211200971]
+position = Vector2(-3.999998, -64)
+scale = Vector2(10, 8.89)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D3" unique_id=568130604]
+position = Vector2(-0.39954692, -0.25280905)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D3" unique_id=1785653572]
+position = Vector2(-0.67922974, 0.039325714)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D4" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D3" unique_id=1864501703]
+position = Vector2(-0.3496036, 0.21910101)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D4" type="MeshInstance2D" parent="OrderSprites" unique_id=1088143856]
+position = Vector2(20.000002, -71)
+scale = Vector2(10, 8.89)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D4" unique_id=795068835]
+position = Vector2(-0.39954692, -0.25280905)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D4" unique_id=1378153789]
+position = Vector2(-0.67922974, 0.039325714)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="MeshInstance2D4" type="MeshInstance2D" parent="OrderSprites/MeshInstance2D4" unique_id=120387161]
+position = Vector2(-0.3496036, 0.21910101)
+mesh = SubResource("SphereMesh_5u5kh")
+
+[node name="DamageNumberSpawner" type="Node2D" parent="." unique_id=1569560503]
+unique_name_in_owner = true
+script = ExtResource("4_rjbu2")
+label_settings = SubResource("LabelSettings_rjbu2")
+label_color = Color(0.15922043, 0.6436982, 5.7756904e-07, 1)

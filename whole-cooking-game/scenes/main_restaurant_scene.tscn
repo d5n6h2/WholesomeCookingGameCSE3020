@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://rdbhb0rns6fp"]
+
+[ext_resource type="Script" uid="uid://d3573q2kswngu" path="res://scripts/main_restaurant_scene.gd" id="1_5qlhv"]
+[ext_resource type="Script" uid="uid://ihxhwux6mqd6" path="res://scripts/actor.gd" id="1_y38uh"]
+[ext_resource type="Script" uid="uid://c87r5bubkdt3c" path="res://scripts/actor_movement.gd" id="2_tcwkf"]
+[ext_resource type="PackedScene" uid="uid://bgtmmv8eby8n4" path="res://scenes/interaction_component.tscn" id="3_sd7fn"]
+[ext_resource type="Script" uid="uid://cgn3g51dmg3ap" path="res://scripts/item_box.gd" id="4_jbowi"]
+[ext_resource type="Resource" uid="uid://djyxp58wruqpp" path="res://scripts/resources/items/hotdog.tres" id="5_tcwkf"]
+[ext_resource type="PackedScene" uid="uid://b2sovplcg6xa4" path="res://scenes/interactable.tscn" id="5_vo6u8"]
+[ext_resource type="Texture2D" uid="uid://bdgyjxjg28g6l" path="res://assets/hotdog3.png" id="7_6mxr5"]
+[ext_resource type="Resource" uid="uid://dgnwcqa8vyje8" path="res://scripts/resources/toppings/carolina_reaper.tres" id="7_sd7fn"]
+[ext_resource type="Script" uid="uid://dlwsh316d40o1" path="res://scripts/customer_order_receiving_zone.gd" id="8_vo6u8"]
+[ext_resource type="Script" uid="uid://dw7txr3btn5ox" path="res://scripts/interactable.gd" id="9_5qlhv"]
+[ext_resource type="Texture2D" uid="uid://biyffoeusntja" path="res://assets/carolina_reaper.png" id="10_0jb1i"]
+[ext_resource type="Resource" uid="uid://rsia0mj5yswn" path="res://scripts/resources/toppings/beans.tres" id="13_bpvpj"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_6mxr5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_05ayi"]
+size = Vector2(177, 298)
+
+[sub_resource type="SphereMesh" id="SphereMesh_bleyb"]
+radius = 32.5
+height = 65.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v4q6e"]
+radius = 33.01515
+
+[sub_resource type="QuadMesh" id="QuadMesh_05ayi"]
+size = Vector2(100, 100)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0jb1i"]
+radius = 112.82
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ty0x5"]
+size = Vector2(100, 100)
+
+[sub_resource type="QuadMesh" id="QuadMesh_bpvpj"]
+size = Vector2(100, 100)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5u5kh"]
+radius = 112.01
+
+[sub_resource type="BoxMesh" id="BoxMesh_5u5kh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sd7fn"]
+size = Vector2(28, 668.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5u5kh"]
+size = Vector2(1178, 20)
+
+[node name="RestaurantLevel" type="Node2D" unique_id=1909120556 node_paths=PackedStringArray("customer_spawn_point", "customer_order_point")]
+script = ExtResource("1_5qlhv")
+customer_spawn_point = NodePath("CustomerSpawnPoint")
+customer_order_point = NodePath("CustomerOrderPoint")
+
+[node name="CustomerOrderReceivingZone" type="MeshInstance2D" parent="." unique_id=459200307 node_paths=PackedStringArray("level", "interactable")]
+modulate = Color(0.5803922, 1, 0, 0.47058824)
+position = Vector2(215, 3)
+scale = Vector2(178.5, 300)
+mesh = SubResource("QuadMesh_6mxr5")
+script = ExtResource("8_vo6u8")
+level = NodePath("..")
+interactable = NodePath("Interactable")
+
+[node name="Interactable" type="Area2D" parent="CustomerOrderReceivingZone" unique_id=574987755]
+scale = Vector2(0.005602241, 0.0033333334)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("9_5qlhv")
+metadata/_custom_type_script = "uid://dw7txr3btn5ox"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CustomerOrderReceivingZone/Interactable" unique_id=113848189]
+position = Vector2(-0.25, 0)
+shape = SubResource("RectangleShape2D_05ayi")
+debug_color = Color(0.558161, 0.41983333, 0, 0.41960785)
+
+[node name="ActorOne" type="Node2D" parent="." unique_id=1101958769 node_paths=PackedStringArray("character_body", "interaction_component", "interaction_timer")]
+position = Vector2(-124, -224)
+script = ExtResource("1_y38uh")
+character_body = NodePath("ActorMovement")
+interaction_component = NodePath("ActorMovement/InteractionComponent")
+interaction_timer = NodePath("InteractionTimer")
+metadata/_custom_type_script = "uid://ihxhwux6mqd6"
+
+[node name="ActorMovement" type="CharacterBody2D" parent="ActorOne" unique_id=135722501]
+motion_mode = 1
+script = ExtResource("2_tcwkf")
+metadata/_custom_type_script = "uid://c87r5bubkdt3c"
+
+[node name="InteractionComponent" parent="ActorOne/ActorMovement" unique_id=579036710 node_paths=PackedStringArray("actor") instance=ExtResource("3_sd7fn")]
+actor = NodePath("../..")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="ActorOne/ActorMovement" unique_id=1350964229]
+mesh = SubResource("SphereMesh_bleyb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActorOne/ActorMovement" unique_id=2042906602]
+shape = SubResource("CircleShape2D_v4q6e")
+
+[node name="InteractionTimer" type="Timer" parent="ActorOne" unique_id=470924084]
+process_callback = 0
+one_shot = true
+
+[node name="ActorTwo" type="Node2D" parent="." unique_id=1643284868 node_paths=PackedStringArray("character_body", "interaction_component", "interaction_timer")]
+position = Vector2(-111, 218)
+script = ExtResource("1_y38uh")
+character_body = NodePath("ActorMovement")
+interaction_component = NodePath("ActorMovement/InteractionComponent")
+interaction_timer = NodePath("InteractionTimer")
+metadata/_custom_type_script = "uid://ihxhwux6mqd6"
+
+[node name="ActorMovement" type="CharacterBody2D" parent="ActorTwo" unique_id=962118497]
+motion_mode = 1
+script = ExtResource("2_tcwkf")
+metadata/_custom_type_script = "uid://c87r5bubkdt3c"
+
+[node name="InteractionComponent" parent="ActorTwo/ActorMovement" unique_id=1510513139 node_paths=PackedStringArray("actor") instance=ExtResource("3_sd7fn")]
+actor = NodePath("../..")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="ActorTwo/ActorMovement" unique_id=898966488]
+mesh = SubResource("SphereMesh_bleyb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActorTwo/ActorMovement" unique_id=1202632321]
+shape = SubResource("CircleShape2D_v4q6e")
+
+[node name="InteractionTimer" type="Timer" parent="ActorTwo" unique_id=2146367141]
+process_callback = 0
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1792273983]
+
+[node name="HotDogBox" type="MeshInstance2D" parent="." unique_id=1634788267 node_paths=PackedStringArray("interactable")]
+position = Vector2(-524, 14)
+mesh = SubResource("QuadMesh_05ayi")
+script = ExtResource("4_jbowi")
+item = ExtResource("5_tcwkf")
+interactable = NodePath("Interactable")
+
+[node name="Sprite2D" type="Sprite2D" parent="HotDogBox" unique_id=745391070]
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("7_6mxr5")
+
+[node name="Interactable" parent="HotDogBox" unique_id=658982105 instance=ExtResource("5_vo6u8")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HotDogBox/Interactable" unique_id=1372898694]
+shape = SubResource("CircleShape2D_0jb1i")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="HotDogBox" unique_id=1988179576]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HotDogBox/StaticBody2D" unique_id=2095863966]
+scale = Vector2(1, 1.0000001)
+shape = SubResource("RectangleShape2D_ty0x5")
+
+[node name="CarolinaReaperBox" type="MeshInstance2D" parent="." unique_id=799995184 node_paths=PackedStringArray("interactable")]
+position = Vector2(-297, 9)
+mesh = SubResource("QuadMesh_bpvpj")
+script = ExtResource("4_jbowi")
+item = ExtResource("7_sd7fn")
+interactable = NodePath("Interactable")
+interaction_time = 0.5
+
+[node name="Sprite2D" type="Sprite2D" parent="CarolinaReaperBox" unique_id=852464695]
+texture = ExtResource("10_0jb1i")
+
+[node name="Interactable" parent="CarolinaReaperBox" unique_id=1936147942 instance=ExtResource("5_vo6u8")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CarolinaReaperBox/Interactable" unique_id=1902302192]
+shape = SubResource("CircleShape2D_5u5kh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="CarolinaReaperBox" unique_id=1803808677]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CarolinaReaperBox/StaticBody2D" unique_id=1031675702]
+scale = Vector2(1, 1.0000001)
+shape = SubResource("RectangleShape2D_ty0x5")
+
+[node name="LaxBox" type="MeshInstance2D" parent="." unique_id=1251155264 node_paths=PackedStringArray("interactable")]
+position = Vector2(-76, 9)
+mesh = SubResource("QuadMesh_bpvpj")
+script = ExtResource("4_jbowi")
+item = ExtResource("13_bpvpj")
+interactable = NodePath("Interactable")
+
+[node name="Interactable" parent="LaxBox" unique_id=800064900 instance=ExtResource("5_vo6u8")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LaxBox/Interactable" unique_id=1120267911]
+shape = SubResource("CircleShape2D_5u5kh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="LaxBox" unique_id=1909354636]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LaxBox/StaticBody2D" unique_id=210129174]
+scale = Vector2(1, 1.0000001)
+shape = SubResource("RectangleShape2D_ty0x5")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="LaxBox" unique_id=1718119122]
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 33.0
+offset_bottom = 23.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "beans
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Collision" type="Node2D" parent="." unique_id=1213228866]
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="Collision" unique_id=1737099177]
+modulate = Color(0.39688927, 0.39688927, 0.39688924, 1)
+position = Vector2(349, 4)
+scale = Vector2(29, 659)
+mesh = SubResource("BoxMesh_5u5kh")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Collision/MeshInstance2D3" unique_id=2063933634]
+position = Vector2(-0.051724136, -0.008345978)
+scale = Vector2(0.03448276, 0.0015174507)
+shape = SubResource("RectangleShape2D_sd7fn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision" unique_id=338013976]
+position = Vector2(-7, -338)
+shape = SubResource("RectangleShape2D_5u5kh")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Collision" unique_id=2126649796]
+position = Vector2(8, 335)
+shape = SubResource("RectangleShape2D_5u5kh")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Collision" unique_id=150422003]
+position = Vector2(587, 2.75)
+shape = SubResource("RectangleShape2D_sd7fn")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Collision" unique_id=480973873]
+position = Vector2(-593, 9)
+shape = SubResource("RectangleShape2D_sd7fn")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=35107198]
+
+[node name="CustomerSpawnPoint" type="Node2D" parent="." unique_id=1397714796]
+position = Vector2(642, 1)
+
+[node name="CustomerOrderPoint" type="Node2D" parent="." unique_id=2014371451]
+position = Vector2(426, -1)

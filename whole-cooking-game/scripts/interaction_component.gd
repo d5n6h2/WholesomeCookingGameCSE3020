@@ -1,6 +1,7 @@
 extends Node2D
 
 
+@export var actor: Actor
 @export var interact_label: Label
 
 
@@ -35,6 +36,7 @@ func _on_interact_range_area_entered(area: Area2D) -> void:
 func _on_interact_range_area_exited(area: Area2D) -> void:
 	current_interactions.erase(area)
 
+
 func set_interact_input(input: bool) -> void:
 	if not input:
 		return
@@ -44,6 +46,6 @@ func set_interact_input(input: bool) -> void:
 	
 	if current_interactions:
 		can_interact = false
-		await current_interactions[0].interact.call()
+		await current_interactions[0].interact.call(actor)
 		
 		can_interact = true

@@ -5,12 +5,16 @@ extends Node
 @export var actor_one: Actor
 @export var actor_two: Actor
 
+var freeze: bool = false
+
 
 func _ready() -> void:
 	EventBus.actor_added.connect(_connect_actor)
 
 
 func _input(event: InputEvent) -> void:
+	if freeze:
+		return
 	if event.is_action_pressed("actor_one_interact"):
 		if actor_one.has_method("set_interact_input"):
 			actor_one.set_interact_input(true)
@@ -20,6 +24,12 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
+	if freeze:
+		if actor_one.has_method("set_movement_input"):
+			actor_one.set_movement_input(Vector2.ZERO)
+		if actor_two.has_method("set_movement_input"):
+			actor_two.set_movement_input(Vector2.ZERO)
+		return
 	if not actor_one or not actor_two:
 		return
 	

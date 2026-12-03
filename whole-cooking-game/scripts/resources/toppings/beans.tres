@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LaxativeTopping" format=3 uid="uid://rsia0mj5yswn"]
+
+[ext_resource type="Script" uid="uid://coa76c6tlex8x" path="res://scripts/toppings/laxative_topping.gd" id="1_53utq"]
+[ext_resource type="Texture2D" uid="uid://dsab8dggsw4k4" path="res://assets/fart.png" id="1_swd7s"]
+[ext_resource type="Texture2D" uid="uid://cbjwdcdtrfisc" path="res://assets/beans.png" id="2_vdpdu"]
+
+[resource]
+script = ExtResource("1_53utq")
+name = "Beans"
+multiplier = 1.15
+icon = ExtResource("2_vdpdu")
+effect_texture = ExtResource("1_swd7s")
+position_offset = Vector2(70, 0)
+metadata/_custom_type_script = "uid://coa76c6tlex8x"
